@@ -150,8 +150,6 @@
   .photo-preview { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 
   /* SIGNATURE LINE */
-  .subjects-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-  
   .sig-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 16px; }
   .sig-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .sig-line { width: 100%; border-bottom: 1.5px solid var(--text); height: 40px; }
@@ -168,11 +166,69 @@
   /* DECLARATIVE NOTE */
   .note { padding:10px 12px; background:#fff8e6; border:1px solid var(--gold); border-radius:4px; color:var(--muted); font-size:13px; }
 
-  /* PRINT STYLES */
-  @media print { body { background: white; margin: 0; font-size: 11px; } .controls { display: none !important; } .page-wrapper { margin: 0; gap: 0; max-width: 100%; } .form-page { box-shadow: none; break-after: page; page-break-after: always; } .form-page:last-child { break-after: auto; page-break-after: auto; } .form-header::before { opacity: 0.07; } .form-header::after { background: rgba(10,36,99,0.96); } @page { size: A4; margin: 12mm 10mm 8mm 10mm; } .form-body { padding: 16px 28px 20px; } .form-header { padding: 22px 28px 20px; } .school-name { font-size: 34px !important; line-height: 1.12; letter-spacing: 0.25px; white-space: normal; overflow-wrap: break-word; } .address-line { font-size: 23px !important; line-height: 1.18; letter-spacing: 0.45px; margin-top: 6px; white-space: normal; overflow-wrap: break-word; } .affiliation-line { font-size: 26px !important; line-height: 1.18; letter-spacing: 0.5px; margin-top: 7px; white-space: normal; overflow-wrap: break-word; } .form-title-band { padding: 7px 28px; } .form-footer { padding: 8px 28px; } input, select, textarea { background: white !important; -webkit-print-color-adjust: exact; } .photo-frame { border-style: solid !important; border-color: #aaa !important; } .section-title { -webkit-print-color-adjust: exact; } .form-header { -webkit-print-color-adjust: exact; } .form-title-band { -webkit-print-color-adjust: exact; } .form-footer { -webkit-print-color-adjust: exact; } }
+  /* PDF EXPORT STYLES */
+  .page-wrapper.pdf-exporting { margin: 0; gap: 0; max-width: 100%; }
+  .page-wrapper.pdf-exporting .controls { display: none !important; }
+  .page-wrapper.pdf-exporting .form-page {
+    box-shadow: none;
+    min-height: 285mm;
+    display: flex;
+    flex-direction: column;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+  .page-wrapper.pdf-exporting .form-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .page-wrapper.pdf-exporting .form-body { flex: 1; }
+  .page-wrapper.pdf-exporting .form-footer { margin-top: auto; }
 
-  /* RESPONSIVE */
-  @media (max-width: 700px) { .form-body { padding: 16px 16px 20px; } .form-header { padding: 18px 16px 16px; } .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .col-span-2, .col-span-3, .col-span-4 { grid-column: span 1; } .photo-row { justify-content: center; } .sig-row { grid-template-columns: 1fr; gap: 14px; } .subjects-grid { grid-template-columns: 1fr 1fr; } .school-name { font-size: 23px; white-space: normal; } .school-sub { font-size: 13px; letter-spacing: 0.5px; margin-top: 6px; } .address-line { font-size: 12px; letter-spacing: 0.45px; } .affiliation-line { font-size: 13px; margin-top: 8px; letter-spacing: 0.6px; } .aadhar-seg { width: 100%; } }
+  /* PRINT STYLES */
+  @media print {
+    @page { size: A4 portrait; margin: 12mm 10mm 8mm 10mm; }
+
+    body { background: white; margin: 0; font-size: 11px; }
+    .controls { display: none !important; }
+    .page-wrapper { margin: 0; gap: 0; max-width: 100%; }
+
+    .form-page {
+      box-shadow: none;
+      min-height: 277mm;
+      display: flex;
+      flex-direction: column;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .form-page:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .form-body { padding: 16px 28px 20px; flex: 1; }
+    .form-footer { padding: 8px 28px; margin-top: auto; }
+    .form-header { padding: 22px 28px 20px; }
+    .form-title-band { padding: 7px 28px; }
+
+    .form-header::before { opacity: 0.07; }
+    .form-header::after { background: rgba(10,36,99,0.96); }
+
+    .school-name { font-size: 39px !important; line-height: 1.12; letter-spacing: 0.25px; white-space: normal; overflow-wrap: break-word; }
+    .address-line { font-size: 20px !important; line-height: 1.18; letter-spacing: 0.45px; margin-top: 6px; white-space: normal; overflow-wrap: break-word; }
+    .affiliation-line { font-size: 19px !important; line-height: 1.18; letter-spacing: 0.5px; margin-top: 7px; white-space: normal; overflow-wrap: break-word; }
+
+    input, select, textarea { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .photo-frame { border-style: solid !important; border-color: #aaa !important; }
+    .section-title, .form-header, .form-title-band, .form-footer {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  @media (max-width: 700px) { .form-body { padding: 16px 16px 20px; } .form-header { padding: 18px 16px 16px; } .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } .col-span-2, .col-span-3, .col-span-4 { grid-column: span 1; } .photo-row { justify-content: center; } .sig-row { grid-template-columns: 1fr; gap: 14px; }.school-name { font-size: 23px; white-space: normal; } .school-sub { font-size: 13px; letter-spacing: 0.5px; margin-top: 6px; } .address-line { font-size: 12px; letter-spacing: 0.45px; } .affiliation-line { font-size: 13px; margin-top: 8px; letter-spacing: 0.6px; } .aadhar-seg { width: 100%; } }
 </style>
 </head>
 <body>
@@ -382,38 +438,6 @@
           </div>
         </div>
       </div>
-
-      <!-- SUBJECTS -->
-      <div class="section">
-        <div class="section-title">Subjects</div>
-        <div class="note">Only For Class 9th &amp; 11th</div>
-        <div class="subjects-grid" style="margin-top:12px;">
-          <div class="field">
-            <label>Subject 1</label>
-            <input type="text">
-          </div>
-          <div class="field">
-            <label>Subject 2</label>
-            <input type="text">
-          </div>
-          <div class="field">
-            <label>Subject 3</label>
-            <input type="text">
-          </div>
-          <div class="field">
-            <label>Subject 4</label>
-            <input type="text">
-          </div>
-          <div class="field">
-            <label>Subject 5</label>
-            <input type="text">
-          </div>
-          <div class="field">
-            <label>Subject 6 (Optional / Elective)</label>
-            <input type="text">
-          </div>
-        </div>
-      </div> 
 
     </div>
 
@@ -751,11 +775,133 @@
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
+  function focusSiblingInput(input, direction) {
+    const container = input.closest(".pin-group, .aadhar-group, .dob-group");
+    if (!container) return;
+    const inputs = Array.from(container.querySelectorAll("input"));
+    const currentIndex = inputs.indexOf(input);
+    const targetIndex = currentIndex + direction;
+    if (targetIndex >= 0 && targetIndex < inputs.length) {
+      inputs[targetIndex].focus();
+    }
+  }
+
+  function sanitizeNumericInput(input, maxLength) {
+    const clean = input.value.replace(/\D/g, "").slice(0, maxLength);
+    input.value = clean;
+    return clean;
+  }
+
+  function wireNumericField(selector, fallbackMaxLength = 1) {
+    document.querySelectorAll(selector).forEach((input) => {
+      input.addEventListener("input", () => {
+        const maxLength = Number(input.getAttribute("maxlength")) || fallbackMaxLength;
+        const clean = sanitizeNumericInput(input, maxLength);
+        if (clean.length === maxLength) {
+          focusSiblingInput(input, 1);
+        }
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Backspace" && !input.value) {
+          focusSiblingInput(input, -1);
+        }
+      });
+    });
+  }
+
+  function moveToNext(input) {
+    const maxLength = Number(input.getAttribute("maxlength")) || 1;
+    const clean = sanitizeNumericInput(input, maxLength);
+    if (clean.length === maxLength) {
+      focusSiblingInput(input, 1);
+    }
+  }
+
   function previewPhoto(input, previewId) {
-    const file = input.files[0];
+    const file = input.files && input.files[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = document.getElementById(previewId);
-      img.src =
+      if (!img) return;
+      img.src = e.target.result;
+      img.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function toggleCat(labelEl) {
+    const input = labelEl.querySelector("input[type=radio]");
+    if (!input) return;
+
+    document.querySelectorAll("input[name=category]").forEach((radio) => {
+      radio.checked = false;
+      const parent = radio.closest(".cat-item");
+      if (parent) parent.classList.remove("checked");
+    });
+
+    input.checked = true;
+    labelEl.classList.add("checked");
+  }
+
+  function buildPdfFileName() {
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const yyyy = today.getFullYear();
+    return "admission-form-" + dd + "-" + mm + "-" + yyyy + ".pdf";
+  }
+
+  async function generatePDF() {
+    const element = document.querySelector(".page-wrapper");
+    if (!element) return;
+
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    element.classList.add("pdf-exporting");
+
+    try {
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      if (window.html2pdf) {
+        const options = {
+          margin: [6, 6, 6, 6],
+          filename: buildPdfFileName(),
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          pagebreak: { mode: ["css", "legacy"] }
+        };
+
+        await window.html2pdf().set(options).from(element).save();
+        return;
+      }
+
+      window.print();
+    } finally {
+      element.classList.remove("pdf-exporting");
+    }
+  }
+
+  function submitForm() {
+    alert("Form captured successfully. You can now click Generate PDF.");
+  }
+
+  wireNumericField(".aadhar-seg");
+  wireNumericField(".dob-box");
+  wireNumericField(".pin-box");
+
+  document.querySelectorAll(".mobile-single").forEach((input) => {
+    input.addEventListener("input", () => {
+      sanitizeNumericInput(input, 10);
+    });
+  });
+</script>
+</body>
+</html>
